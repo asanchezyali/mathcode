@@ -1,8 +1,55 @@
-\chapter{Introducción al Aprendizaje Computacional}
+\chapter{Programas parametrizados}
 
-Este capítulo contiene el contenido migrado desde ml.tex.
-El usuario puede continuar escribiendo el contenido aquí.
+La redes neuronales se pueden pensar como un programa parametrizado, es decir, programas que dependen de un conjunto de
+parámetros aprendibles. En este capítulo, vamos a revisar como se representan los programas matemáticamente estudiando
+las principales arquitecturas y componentes de las redes neuronales.
 
-% TODO: El contenido completo de ml.tex ha sido preservado en ml.tex en el directorio raíz
-%       Para incluirlo aquí, necesita ser limpiado de comandos incompatibles con biblatex
-%       como \citep (usar \parencite), \bibliography, etc.
+\begin{section}{Representando programas matemáticamente}
+ \begin{subsection}{Cadenas computacionales}
+
+     Consideremos un programa simple que aplica una \textbf{secuencia} de funciones $f_{_1}, f_{_2}, \ldots, f_{_n}$ a una
+     entrada $s_{0} \in \mathcal{S}$. Este tipo de programas se conocen como \textbf{cadenas computacionales}. Por ejemplo,
+     una imagen puede ser procesada a través de una secuencia de transformaciones tales como redimensionamiento, rotación,
+     normalización, etc. En redes neuronales, las transformaciones son capas que típicamente están parametrizadas y los
+     parámetros son aprendidos, dando lugar a las redes \emph{feedforward}, donde la información fluye en una sola dirección
+     desde la entrada hasta la salida. Otro ejemplo de secuencias computacionales son las funciones en un bucle
+     $\texttt{for}$, donde la salida de una función es la entrada de la siguiente. En este caso, el número de funciones
+     aplicadas puede variar, pero el principio de composición sigue siendo el mismo.
+     \begin{figure}[ht]
+         \centering
+         \input{figures/computation_chain.tex}
+         \caption[Cadena computacional]{Una cadena computacional es una secuencia de composiciones de funciones. En el grafo, cada nodo intermedio
+             representa una única función; el primer nodo representa la entrada y la última flecha, la salida. Las aristas
+             representan las dependencias de cada función respecto a las salidas anteriores o a la entrada inicial.}
+         \label{fig:computation-chain}
+     \end{figure}
+
+     Formalmente, una cadena computacional se puede escribir como:
+
+     \begin{align}
+         s_{_1} & = f_{_1}(s_{_0})     \\
+         s_{_2} & = f_{_2}(s_{_1})     \\
+                & \vdots               \\
+         s_{_n} & = f_{_n}(s_{_{n-1}})
+     \end{align}
+
+     Aquí, $s_{_0}\in\mathcal{S_{_0}}$ es la \textbf{entrada inicial}, $s_{_i}\in\mathcal{S_{_i}}$ es el \textbf{estado
+         intermedio} intermedio del programa después de aplicar la función $f_{_i}$, y $s_{_n}\in\mathcal{S_{_n}}$ es la
+     \textbf{salida final}. Es claro, que el dominio de cada función $f_{_i}$ debe ser el mismo que el codominio de la
+     función anterior $f_{_{i-1}}$, es decir, se debe cumplir que $f_{_i}:\mathcal{S_{_{i-1}}}\to\mathcal{S_{_i}}$. En
+     general, podemos representar la cadena computacional como una composición de funciones:
+
+     \begin{equation}
+         s_{_n} = f(s_{_0}) = f_{_n}\circ f_{_{n-1}}\circ \ldots \circ f_{_1}(s_{_0}).
+     \end{equation}
+
+     Como se verá más adelante, un cadena de composición se puede generalizar a un grafo computacional, es decir, un
+     representación más genera un programa puede ser representado como un grafo dirigido acíclico (DAG), donde los nodos del
+     grafo representan las funciones individuales y las aristas representan las dependencias y el flujo de información entre
+     las funciones.
+
+ \end{subsection}
+
+ \begin{subsection}{Grafo computacional}
+ \end{subsection}
+\end{section}

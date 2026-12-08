@@ -26,7 +26,7 @@
 %%% STYLE AND DESIGN PACKAGES
 \usepackage[dvipsnames]{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{calc,shapes,shadows,decorations.pathmorphing,matrix,positioning}
+\usetikzlibrary{calc,shapes,shadows,decorations.pathmorphing,matrix,positioning,fit,backgrounds}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage{tikz-qtree}
@@ -39,6 +39,9 @@
 \renewcommand{\lstlistingname}{Código}
 
 % Modern code color palette
+\definecolor{chainArrow}{RGB}{214, 168, 62}
+\definecolor{chainBorder}{RGB}{236, 214, 160}
+\definecolor{chainFrame}{RGB}{190, 196, 228}
 \definecolor{codeBackground}{RGB}{250, 250, 252}
 \definecolor{codeFrame}{RGB}{218, 220, 235}
 \definecolor{codeAccent}{RGB}{99, 102, 241}

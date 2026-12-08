@@ -1,0 +1,31 @@
+% Computation chain: s_0 -> f_1 -> ... -> f_n -> f(s_0). Used in chapters/chapter1.tex.
+\begin{tikzpicture}[
+             >=stealth,
+             node distance=1.3cm,
+             func/.style={rectangle, rounded corners=3pt, draw=chainBorder, fill=white,
+                     minimum width=0.85cm, minimum height=0.85cm, line width=0.6pt},
+             dots/.style={font=\scriptsize, text=gray},
+             flow/.style={->, draw=chainArrow, line width=0.6pt},
+             state/.style={above, font=\small}
+         ]
+         \node[func] (f1) {$f_{_1}$};
+         \node[dots, right=of f1] (d1) {$\cdots$};
+         \node[func, right=of d1] (fk) {$f_{_k}$};
+         \node[dots, right=of fk] (d2) {$\cdots$};
+         \node[func, right=of d2] (fn) {$f_{_n}$};
+         \coordinate[left=2.3cm of f1] (in);
+         \coordinate[right=3.0cm of fn] (out);
+
+         \draw[flow] (in) -- node[state, pos=0.3] {$s_{0}$} (f1);
+         \draw[flow] (f1) -- node[state] {$s_{1}$} (d1);
+         \draw[flow] (d1) -- node[state] {$s_{k-1}$} (fk);
+         \draw[flow] (fk) -- node[state] {$s_{k}$} (d2);
+         \draw[flow] (d2) -- node[state] {$s_{n-1}$} (fn);
+         \draw[flow] (fn) -- node[state, pos=0.68] {$s_{n} = f(s_{0})$} (out);
+
+         \begin{scope}[on background layer]
+             \node[draw=chainFrame, rounded corners=6pt, line width=0.6pt,
+                 fit=(f1) (fn), inner xsep=0.8cm, inner ysep=0.5cm] (box) {};
+         \end{scope}
+         \node[anchor=south east, inner sep=3pt] at (box.south east) {$f$};
+     \end{tikzpicture}
