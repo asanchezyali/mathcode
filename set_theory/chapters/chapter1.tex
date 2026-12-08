@@ -1,6 +1,6 @@
 % chapter1.tex - Introducción
 
-\chapter{El lenguaje y las fórmulas de la teoría de conjuntos}
+\chapter{El lenguaje de la teoría de conjuntos}
 
 Para estudiar describir el lenguaje de la teoría de conjuntos se utiliza nuestro lenguaje natural, el cual es llamando
 el \textit{metalenguaje} (con respecto al lenguaje de la teoría de conjuntos). En esta sección se describen los
@@ -23,7 +23,7 @@ $\in$ se conocen como \textit{igualdad} y \textit{pertenencia}, respectivamente.
 conocen como \textit{paréntesis izquierdo} y \textit{paréntesis derecho}, respectivamente.
 
 Los símbolos no especiales del alfabeto son los \textit{símbolos de las variables}. La lista de estos símbolos es
-infinita y se denota por $\pmb{Var}$. Estos símbolos se denotan por letras minúsculas y mayúsculas de diferentes
+infinita y se denota por $\text{Var}$. Estos símbolos se denotan por letras minúsculas y mayúsculas de diferentes
 alfabetos como el latino, el griego y el cirílico. Por ejemplo, $x$, $y$, $z$, $X$, $Y$, $Z$, $a$, $b$, $c$, $\alpha$,
 $\beta$, $\gamma$, $\delta$, $\epsilon$, $\zeta$, $\eta$, $\theta$, $\iota$, etc.
 
@@ -62,4 +62,21 @@ son versiones abreviadas de las fórmulas:
 \begin{equation*}
     \forall x (x\in y\Rightarrow \varphi), \text{ y } \exists x (x\in y\wedge \varphi),
 \end{equation*}
-respectivamente. Por ejemplo, la fórmula $\forall x\in y (x\in z)$ se interpreta como ``para todo $x$ que pertenece a $y$, $x$ pertenece a $z$'' y se puede escribir de manera más compacta como $\forall x (x\in y\Rightarrow x\in z)$.
+respectivamente. Por ejemplo, la fórmula $\forall x\in y (x\in z)$ se interpreta como ``para todo $x$ que pertenece a
+$y$, $x$ pertenece a $z$'' y se puede escribir de manera más compacta como $\forall x (x\in y\Rightarrow x\in z)$. En
+este caso decimos que los cuantificadores $\forall x\in y$ y $\exists x\in y$ son \textit{cuantificadores restringidos},
+más precisamente, restringidos a $y$. Las propiedades $\varphi(x)$ de conjuntos se puede usar en los constructos
+$\forall x\in y (\varphi(x))$ y $\exists x\in y (\varphi(x))$, donde $x$ es una variable que aparece en $\varphi(x)$ es
+llamada \textit{variable libre}.
+
+\begin{definition}
+    Para cualquier formula $\varphi$, el conjunto de las variables libres de $\varphi$ se denota por $\text{Free}(\varphi)$
+    y se define por inducción de la siguiente manera:
+    \begin{enumerate}
+        \item Si $\varphi$ es una fórmula atómica $x=y$ o $x\in y$, entonces $\text{Free}(\varphi)=\{x,y\}$.
+        \item Para cualquier par de fórmulas $\varphi$ y $\psi$, se tiene que $\text{Free}(\varphi | \psi) =
+                  \text{Free}(\varphi)\cup\text{Free}(\psi)$.
+        \item para cualquier fórmula $\varphi$, se tiene que $\text{Free}(\exists x(\varphi)) = \text{Free}(\forall x(\varphi)) =
+                  \text{Free}(\varphi)\setminus\{x\}$.
+    \end{enumerate}
+\end{definition}
